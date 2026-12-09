@@ -11,29 +11,23 @@ for num, direction in commands:
 color = ['G'] * 200001
 now = 100001
 
+# 고려할것
 for i in range(n):
-    # 진행할 방향 설정
-    direction = dir[i]
+    # 1. 좌, 우 방향구별 + 시작칸 색칠
+    if dir[i] == 'L':
+        paint = 'W'
+        color[now] = paint
+        direction = -1
+    else:
+        paint = 'B'
+        color[now] = paint
+        direction = 1
 
-    # 진행할 횟수 설정
-    for j in range(x[i]):
-        # 왼쪽이라면
-        if direction == 'L':
-            # 현재 좌표 하얀색으로 바꾸고 이전 좌표로 이동
-            color[now] = 'W'
+    # 2. 이동
+    # 3. 색칠
+    for j in range(x[i]-1):
+        now += direction
+        color[now] = paint
         
-        # 오른쪽이라면
-        else:
-            # 현재 좌표 검은색으로 변경
-            color[now] = 'B'
-            # 이후 좌표로 이동
     
-        if j < x[i]-1:
-            if direction == 'L':
-                now += 1
-            else:
-                now -= 1
-
-
-
-print(color.count('W'), color.count('B'))          
+print(color.count('W'), color.count('B'))
