@@ -1,4 +1,3 @@
-
 n = int(input())
 x1, y1, x2, y2 = [], [], [], []
 
@@ -13,26 +12,24 @@ OFFSET = 100
 arr = [[0] * 201 for _ in range(201)]
 
 
-def make_square(a, b, c, d, color):
-    for i in range(a + OFFSET, c + OFFSET):
-        for j in range(b + OFFSET, d + OFFSET):
+# 색칠순서: 빨파빨파, 1 2 1 2로 색칠
+# 좌표 갱신
+
+def make_square(x1, x2, y1, y2, color):
+    for i in range(x1+OFFSET, x2+OFFSET):
+        for j in range(y1+OFFSET, y2+OFFSET):
             arr[i][j] = color
 
-
-# 직사각형을 순서대로 색칠
 for i in range(n):
     if i % 2 == 0:
-        color = 1  # 빨간색
+        make_square(x1[i], x2[i], y1[i], y2[i], 1)
     else:
-        color = 2  # 파란색
+        make_square(x1[i], x2[i], y1[i], y2[i], 2)
 
-    make_square(x1[i], y1[i], x2[i], y2[i], color)
+cnt = 0
+for i in range(201):
+    for j in range(201):
+        if arr[i][j] == 2:
+            cnt += 1
 
-
-# 파란색 영역의 넓이 구하기
-total = 0
-
-for row in arr:
-    total += row.count(2)
-
-print(total)
+print(cnt)
