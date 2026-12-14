@@ -1,40 +1,58 @@
+n, m = map(int, input().split())
 
-N, M = map(int, input().split())
+d = []
+t = []
+for _ in range(n):
+    direction, time = input().split()
+    d.append(direction)
+    t.append(int(time))
 
-# A의 시간별 위치 기록
-A = [0]
-pos = 0
+d2 = []
+t2 = []
+for _ in range(m):
+    direction, time = input().split()
+    d2.append(direction)
+    t2.append(int(time))
 
-for _ in range(N):
-    d, t = input().split()
-    t = int(t)
+# Please write your code here.
 
-    for _ in range(t):
-        if d == 'L':
-            pos -= 1
-        else:
-            pos += 1
+# 직선 하나 만들기
+# a, b 둘 다 0에서 시작
+# a, b의 이동 동선 순회하면서 매초마다 좌표 갱신
+# 둘의 좌표가 일치하는 순간 break하고 몇초 걸렸는지 출력
 
-        A.append(pos)
+# 각자 command 순회 끝났는데도 못만났으면 -1 출력
 
-# B가 이동하면서 A와 만나는지 확인
-pos = 0
-time = 0
-answer = -1
+a_start = b_start = 0
 
-for _ in range(M):
-    d, t = input().split()
-    t = int(t)
+# a 먼저 순회 후 리스트에 저장
+a_log = []
+for i in range(n):
+    if d[i] == 'L':
+        move = -1
+    else:
+        move = 1
 
-    for _ in range(t):
-        if d == 'L':
-            pos -= 1
-        else:
-            pos += 1
+    for _ in range(t[i]):
+        a_start += move
+        a_log.append(a_start)
 
-        time += 1
+b_log = []
+for j in range(m):
+    if d2[j] == 'L':
+        move = -1
+    else:
+        move = 1
 
-        if answer == -1 and A[time] == pos:
-            answer = time
+    for _ in range(t2[j]):
+        b_start += move
+        b_log.append(b_start)
 
-print(answer)
+ans = -1
+
+for i in range(len(a_log)):
+    if a_log[i] == b_log[i]:
+        ans = i+1
+        break
+
+print(ans)
